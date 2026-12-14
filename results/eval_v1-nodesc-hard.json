@@ -1,0 +1,1367 @@
+{
+  "version": "v1-nodesc-hard",
+  "n": 40,
+  "api_errors": 0,
+  "valid_rate": 1.0,
+  "field_accuracy": {
+    "invoice_number": 1.0,
+    "issue_date": 1.0,
+    "due_date": 0.95,
+    "supplier_name": 1.0,
+    "supplier_vat": 1.0,
+    "currency": 1.0,
+    "net_total": 1.0,
+    "vat_amount": 1.0,
+    "total_amount": 1.0
+  },
+  "items_precision": 1.0,
+  "items_recall": 1.0,
+  "items_f1": 1.0,
+  "record_exact": 0.95,
+  "record_exact_se": 0.03446012188022557,
+  "record_exact_ci": [
+    0.834958291820748,
+    0.9861796228538989
+  ],
+  "mean_input_tokens": 410.85,
+  "mean_output_tokens": 254.825,
+  "mean_seconds": 2.283247502494487,
+  "details": [
+    {
+      "id": "hard_00",
+      "tags": [
+        "formale",
+        "slash",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        1,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 390,
+      "output_tokens": 195,
+      "seconds": 3.6115750001044944,
+      "raw": "{\n  \"invoice_number\": \"97/2026\",\n  \"issue_date\": \"2026-06-15\",\n  \"due_date\": \"2026-07-15\",\n  \"supplier_name\": \"Eliografica Nord S.p.A.\",\n  \"supplier_vat\": \"IT13186091390\",\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Toner nero\",\n      \"quantity\": 9,\n      \"unit_price\": 54.50\n    }\n  ],\n  \"net_total\": 490.50,\n  \"vat_amount\": 49.05,\n  \"total_amount\": 539.55\n}"
+    },
+    {
+      "id": "hard_01",
+      "tags": [
+        "email",
+        "text_it",
+        "senza_scadenza",
+        "molte_righe",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": false,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        3,
+        0,
+        0
+      ],
+      "wrong": {
+        "due_date": [
+          null,
+          "2026-09-15"
+        ]
+      },
+      "input_tokens": 475,
+      "output_tokens": 291,
+      "seconds": 1.8247245999518782,
+      "raw": "{\n  \"invoice_number\": \"INV-20260516-02\",\n  \"issue_date\": \"2026-09-08\",\n  \"due_date\": \"2026-09-15\",\n  \"supplier_name\": \"Costa Stampa S.p.A.\",\n  \"supplier_vat\": \"IT74650752917\",\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Scatola di cartone 40x30\",\n      \"quantity\": 10,\n      \"unit_price\": 1.20\n    },\n    {\n      \"description\": \"Sedia ergonomica\",\n      \"quantity\": 8,\n      \"unit_price\": 189.00\n    },\n    {\n      \"description\": \"Consulenza tecnica (ora)\",\n      \"quantity\": 2,\n      \"unit_price\": 65.00\n    }\n  ],\n  \"net_total\": 1654.00,\n  \"vat_amount\": 363.88,\n  \"total_amount\": 2017.88\n}"
+    },
+    {
+      "id": "hard_02",
+      "tags": [
+        "compatto",
+        "slash",
+        "molte_righe",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        4,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 409,
+      "output_tokens": 323,
+      "seconds": 1.4997914000414312,
+      "raw": "{\n  \"invoice_number\": \"FT-0649\",\n  \"issue_date\": \"2026-02-01\",\n  \"due_date\": \"2026-02-16\",\n  \"supplier_name\": \"Barbieri Ricambi S.r.l.\",\n  \"supplier_vat\": \"IT45957117777\",\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Cavo HDMI 2 m\",\n      \"quantity\": 1,\n      \"unit_price\": 8.99\n    },\n    {\n      \"description\": \"Toner nero\",\n      \"quantity\": 2,\n      \"unit_price\": 54.50\n    },\n    {\n      \"description\": \"Scatola di cartone 40x30\",\n      \"quantity\": 1,\n      \"unit_price\": 1.20\n    },\n    {\n      \"description\": \"Monitor 24 pollici\",\n      \"quantity\": 10,\n      \"unit_price\": 159.00\n    }\n  ],\n  \"net_total\": 1709.19,\n  \"vat_amount\": 376.02,\n  \"total_amount\": 2085.21\n}"
+    },
+    {
+      "id": "hard_03",
+      "tags": [
+        "inglese",
+        "iso",
+        "molte_righe",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        4,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 439,
+      "output_tokens": 311,
+      "seconds": 1.4714607000350952,
+      "raw": "{\n  \"invoice_number\": \"69/E\",\n  \"issue_date\": \"2026-04-15\",\n  \"due_date\": \"2026-05-15\",\n  \"supplier_name\": \"Fontana Edilizia S.r.l.\",\n  \"supplier_vat\": \"IT22202972997\",\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Cardboard box 40x30\",\n      \"quantity\": 4,\n      \"unit_price\": 1.20\n    },\n    {\n      \"description\": \"Black toner\",\n      \"quantity\": 8,\n      \"unit_price\": 54.50\n    },\n    {\n      \"description\": \"Annual software licence\",\n      \"quantity\": 3,\n      \"unit_price\": 120.00\n    },\n    {\n      \"description\": \"Wireless keyboard\",\n      \"quantity\": 7,\n      \"unit_price\": 34.90\n    }\n  ],\n  \"net_total\": 1045.10,\n  \"vat_amount\": 229.92,\n  \"total_amount\": 1275.02\n}"
+    },
+    {
+      "id": "hard_04",
+      "tags": [
+        "formale",
+        "slash",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        1,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 399,
+      "output_tokens": 202,
+      "seconds": 1.2589441000018269,
+      "raw": "{\n  \"invoice_number\": \"INV-20260125-02\",\n  \"issue_date\": \"2026-01-30\",\n  \"due_date\": \"2026-03-01\",\n  \"supplier_name\": \"Barbieri Ricambi S.r.l.\",\n  \"supplier_vat\": \"IT98347887838\",\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Toner nero\",\n      \"quantity\": 9,\n      \"unit_price\": 54.50\n    }\n  ],\n  \"net_total\": 490.50,\n  \"vat_amount\": 107.91,\n  \"total_amount\": 598.41\n}"
+    },
+    {
+      "id": "hard_05",
+      "tags": [
+        "email",
+        "slash",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        2,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 461,
+      "output_tokens": 244,
+      "seconds": 1.9331135000102222,
+      "raw": "{\n  \"invoice_number\": \"INV-20260917-08\",\n  \"issue_date\": \"2026-02-13\",\n  \"due_date\": \"2026-02-28\",\n  \"supplier_name\": \"Eliografica Nord S.p.A.\",\n  \"supplier_vat\": \"IT26140141931\",\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Monitor 24 pollici\",\n      \"quantity\": 7,\n      \"unit_price\": 159.0\n    },\n    {\n      \"description\": \"Cavo HDMI 2 m\",\n      \"quantity\": 5,\n      \"unit_price\": 8.99\n    }\n  ],\n  \"net_total\": 1157.95,\n  \"vat_amount\": 254.75,\n  \"total_amount\": 1412.7\n}"
+    },
+    {
+      "id": "hard_06",
+      "tags": [
+        "compatto",
+        "iso",
+        "senza_scadenza",
+        "valuta_estera",
+        "molte_righe",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        4,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 395,
+      "output_tokens": 303,
+      "seconds": 1.3085272000171244,
+      "raw": "{\n  \"invoice_number\": \"FT-0809\",\n  \"issue_date\": \"2026-03-08\",\n  \"due_date\": null,\n  \"supplier_name\": \"Marino Logistica S.r.l.\",\n  \"supplier_vat\": \"IT45585304352\",\n  \"currency\": \"CHF\",\n  \"line_items\": [\n    {\n      \"description\": \"Cavo HDMI 2 m\",\n      \"quantity\": 7,\n      \"unit_price\": 8.99\n    },\n    {\n      \"description\": \"Carta A4 (risma)\",\n      \"quantity\": 9,\n      \"unit_price\": 3.9\n    },\n    {\n      \"description\": \"Toner nero\",\n      \"quantity\": 5,\n      \"unit_price\": 54.5\n    },\n    {\n      \"description\": \"Scatola di cartone 40x30\",\n      \"quantity\": 10,\n      \"unit_price\": 1.2\n    }\n  ],\n  \"net_total\": 382.53,\n  \"vat_amount\": 0.0,\n  \"total_amount\": 382.53\n}"
+    },
+    {
+      "id": "hard_07",
+      "tags": [
+        "inglese",
+        "iso",
+        "molte_righe",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        4,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 435,
+      "output_tokens": 312,
+      "seconds": 1.5952142999740317,
+      "raw": "{\n  \"invoice_number\": \"39/E\",\n  \"issue_date\": \"2026-05-06\",\n  \"due_date\": \"2026-07-05\",\n  \"supplier_name\": \"Conti Packaging S.r.l.\",\n  \"supplier_vat\": \"IT17409319254\",\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Black toner\",\n      \"quantity\": 9,\n      \"unit_price\": 54.50\n    },\n    {\n      \"description\": \"Annual software licence\",\n      \"quantity\": 2,\n      \"unit_price\": 120.00\n    },\n    {\n      \"description\": \"Ergonomic chair\",\n      \"quantity\": 8,\n      \"unit_price\": 189.00\n    },\n    {\n      \"description\": \"Cardboard box 40x30\",\n      \"quantity\": 5,\n      \"unit_price\": 1.20\n    }\n  ],\n  \"net_total\": 2248.50,\n  \"vat_amount\": 494.67,\n  \"total_amount\": 2743.17\n}"
+    },
+    {
+      "id": "hard_08",
+      "tags": [
+        "formale",
+        "dots",
+        "senza_piva",
+        "molte_righe",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        4,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 466,
+      "output_tokens": 318,
+      "seconds": 1.706890600034967,
+      "raw": "{\n  \"invoice_number\": \"INV-20260207-01\",\n  \"issue_date\": \"2026-08-19\",\n  \"due_date\": \"2026-10-18\",\n  \"supplier_name\": \"Ferrari Arredi S.p.A.\",\n  \"supplier_vat\": null,\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Scatola di cartone 40x30\",\n      \"quantity\": 6,\n      \"unit_price\": 1.20\n    },\n    {\n      \"description\": \"Nastro adesivo (confezione)\",\n      \"quantity\": 1,\n      \"unit_price\": 6.50\n    },\n    {\n      \"description\": \"Sedia ergonomica\",\n      \"quantity\": 6,\n      \"unit_price\": 189.00\n    },\n    {\n      \"description\": \"Carta A4 (risma)\",\n      \"quantity\": 6,\n      \"unit_price\": 3.90\n    }\n  ],\n  \"net_total\": 1171.10,\n  \"vat_amount\": 257.64,\n  \"total_amount\": 1428.74\n}"
+    },
+    {
+      "id": "hard_09",
+      "tags": [
+        "email",
+        "slash",
+        "molte_righe",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        3,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 468,
+      "output_tokens": 273,
+      "seconds": 1.3747836999827996,
+      "raw": "{\n  \"invoice_number\": \"FT-0278\",\n  \"issue_date\": \"2026-09-12\",\n  \"due_date\": \"2026-10-12\",\n  \"supplier_name\": \"Ferrari Arredi S.p.A.\",\n  \"supplier_vat\": \"IT93066683645\",\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Consulenza tecnica (ora)\",\n      \"quantity\": 9,\n      \"unit_price\": 65.0\n    },\n    {\n      \"description\": \"Nastro adesivo (confezione)\",\n      \"quantity\": 4,\n      \"unit_price\": 6.5\n    },\n    {\n      \"description\": \"Cavo HDMI 2 m\",\n      \"quantity\": 4,\n      \"unit_price\": 8.99\n    }\n  ],\n  \"net_total\": 646.96,\n  \"vat_amount\": 64.7,\n  \"total_amount\": 711.66\n}"
+    },
+    {
+      "id": "hard_10",
+      "tags": [
+        "compatto",
+        "dots",
+        "senza_piva",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        1,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 320,
+      "output_tokens": 183,
+      "seconds": 1.4810521999606863,
+      "raw": "{\n  \"invoice_number\": \"FT-0385\",\n  \"issue_date\": \"2026-05-14\",\n  \"due_date\": \"2026-07-13\",\n  \"supplier_name\": \"Lombardi Servizi S.n.c.\",\n  \"supplier_vat\": null,\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Licenza software annuale\",\n      \"quantity\": 5,\n      \"unit_price\": 120.0\n    }\n  ],\n  \"net_total\": 600.0,\n  \"vat_amount\": 132.0,\n  \"total_amount\": 732.0\n}"
+    },
+    {
+      "id": "hard_11",
+      "tags": [
+        "inglese",
+        "text_en",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        1,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 356,
+      "output_tokens": 193,
+      "seconds": 1.104364400031045,
+      "raw": "{\n  \"invoice_number\": \"338/2026\",\n  \"issue_date\": \"2026-07-21\",\n  \"due_date\": \"2026-08-05\",\n  \"supplier_name\": \"Marino Logistica S.r.l.\",\n  \"supplier_vat\": \"IT65572101415\",\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Black toner\",\n      \"quantity\": 3,\n      \"unit_price\": 54.5\n    }\n  ],\n  \"net_total\": 163.5,\n  \"vat_amount\": 35.97,\n  \"total_amount\": 199.47\n}"
+    },
+    {
+      "id": "hard_12",
+      "tags": [
+        "formale",
+        "text_it",
+        "senza_piva",
+        "senza_scadenza",
+        "valuta_estera",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": false,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        2,
+        0,
+        0
+      ],
+      "wrong": {
+        "due_date": [
+          null,
+          "2026-04-13"
+        ]
+      },
+      "input_tokens": 391,
+      "output_tokens": 216,
+      "seconds": 1.1555595999816433,
+      "raw": "{\n  \"invoice_number\": \"35/E\",\n  \"issue_date\": \"2026-04-04\",\n  \"due_date\": \"2026-04-13\",\n  \"supplier_name\": \"Colombo & Figli S.n.c.\",\n  \"supplier_vat\": null,\n  \"currency\": \"CHF\",\n  \"line_items\": [\n    {\n      \"description\": \"Sedia ergonomica\",\n      \"quantity\": 6,\n      \"unit_price\": 189.0\n    },\n    {\n      \"description\": \"Tastiera wireless\",\n      \"quantity\": 6,\n      \"unit_price\": 34.9\n    }\n  ],\n  \"net_total\": 1343.4,\n  \"vat_amount\": 0.0,\n  \"total_amount\": 1343.4\n}"
+    },
+    {
+      "id": "hard_13",
+      "tags": [
+        "email",
+        "slash",
+        "senza_piva",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        1,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 405,
+      "output_tokens": 184,
+      "seconds": 0.8739117999793962,
+      "raw": "{\n  \"invoice_number\": \"861/2026\",\n  \"issue_date\": \"2026-08-26\",\n  \"due_date\": \"2026-10-25\",\n  \"supplier_name\": \"Bianchi Forniture S.r.l.\",\n  \"supplier_vat\": null,\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Consulenza tecnica (ora)\",\n      \"quantity\": 4,\n      \"unit_price\": 65.0\n    }\n  ],\n  \"net_total\": 260.0,\n  \"vat_amount\": 57.2,\n  \"total_amount\": 317.2\n}"
+    },
+    {
+      "id": "hard_14",
+      "tags": [
+        "compatto",
+        "dots",
+        "senza_scadenza",
+        "molte_righe",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        3,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 380,
+      "output_tokens": 274,
+      "seconds": 1.1779800999211147,
+      "raw": "{\n  \"invoice_number\": \"INV-20260704-02\",\n  \"issue_date\": \"2026-07-02\",\n  \"due_date\": null,\n  \"supplier_name\": \"Conti Packaging S.r.l.\",\n  \"supplier_vat\": \"IT20082619958\",\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Tastiera wireless\",\n      \"quantity\": 4,\n      \"unit_price\": 34.90\n    },\n    {\n      \"description\": \"Nastro adesivo (confezione)\",\n      \"quantity\": 1,\n      \"unit_price\": 6.50\n    },\n    {\n      \"description\": \"Licenza software annuale\",\n      \"quantity\": 7,\n      \"unit_price\": 120.00\n    }\n  ],\n  \"net_total\": 986.10,\n  \"vat_amount\": 216.94,\n  \"total_amount\": 1203.04\n}"
+    },
+    {
+      "id": "hard_15",
+      "tags": [
+        "inglese",
+        "iso",
+        "senza_piva",
+        "molte_righe",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        4,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 425,
+      "output_tokens": 299,
+      "seconds": 1.1529603999806568,
+      "raw": "{\n  \"invoice_number\": \"70/E\",\n  \"issue_date\": \"2026-07-19\",\n  \"due_date\": \"2026-08-18\",\n  \"supplier_name\": \"Eliografica Nord S.p.A.\",\n  \"supplier_vat\": null,\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"HDMI cable 2 m\",\n      \"quantity\": 8,\n      \"unit_price\": 8.99\n    },\n    {\n      \"description\": \"A4 paper (ream)\",\n      \"quantity\": 8,\n      \"unit_price\": 3.90\n    },\n    {\n      \"description\": \"Annual software licence\",\n      \"quantity\": 4,\n      \"unit_price\": 120.00\n    },\n    {\n      \"description\": \"24-inch monitor\",\n      \"quantity\": 8,\n      \"unit_price\": 159.00\n    }\n  ],\n  \"net_total\": 1855.12,\n  \"vat_amount\": 185.51,\n  \"total_amount\": 2040.63\n}"
+    },
+    {
+      "id": "hard_16",
+      "tags": [
+        "formale",
+        "dots",
+        "senza_piva",
+        "molte_righe",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        4,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 455,
+      "output_tokens": 301,
+      "seconds": 1.6670745000010356,
+      "raw": "{\n  \"invoice_number\": \"385/2026\",\n  \"issue_date\": \"2026-01-25\",\n  \"due_date\": \"2026-02-09\",\n  \"supplier_name\": \"Conti Packaging S.r.l.\",\n  \"supplier_vat\": null,\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Licenza software annuale\",\n      \"quantity\": 9,\n      \"unit_price\": 120.0\n    },\n    {\n      \"description\": \"Sedia ergonomica\",\n      \"quantity\": 7,\n      \"unit_price\": 189.0\n    },\n    {\n      \"description\": \"Toner nero\",\n      \"quantity\": 6,\n      \"unit_price\": 54.5\n    },\n    {\n      \"description\": \"Cavo HDMI 2 m\",\n      \"quantity\": 5,\n      \"unit_price\": 8.99\n    }\n  ],\n  \"net_total\": 2774.95,\n  \"vat_amount\": 610.49,\n  \"total_amount\": 3385.44\n}"
+    },
+    {
+      "id": "hard_17",
+      "tags": [
+        "email",
+        "text_it",
+        "molte_righe",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        4,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 482,
+      "output_tokens": 313,
+      "seconds": 1.2120931999525055,
+      "raw": "{\n  \"invoice_number\": \"FT-0343\",\n  \"issue_date\": \"2026-06-29\",\n  \"due_date\": \"2026-08-28\",\n  \"supplier_name\": \"Colombo & Figli S.n.c.\",\n  \"supplier_vat\": \"IT89869284140\",\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Tastiera wireless\",\n      \"quantity\": 1,\n      \"unit_price\": 34.90\n    },\n    {\n      \"description\": \"Cavo HDMI 2 m\",\n      \"quantity\": 9,\n      \"unit_price\": 8.99\n    },\n    {\n      \"description\": \"Carta A4 (risma)\",\n      \"quantity\": 1,\n      \"unit_price\": 3.90\n    },\n    {\n      \"description\": \"Consulenza tecnica (ora)\",\n      \"quantity\": 7,\n      \"unit_price\": 65.00\n    }\n  ],\n  \"net_total\": 574.71,\n  \"vat_amount\": 57.47,\n  \"total_amount\": 632.18\n}"
+    },
+    {
+      "id": "hard_18",
+      "tags": [
+        "compatto",
+        "dots",
+        "valuta_estera",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        1,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 333,
+      "output_tokens": 196,
+      "seconds": 1.0897397000808269,
+      "raw": "{\n  \"invoice_number\": \"952/2026\",\n  \"issue_date\": \"2026-03-29\",\n  \"due_date\": \"2026-04-13\",\n  \"supplier_name\": \"Colombo & Figli S.n.c.\",\n  \"supplier_vat\": \"IT01019538161\",\n  \"currency\": \"USD\",\n  \"line_items\": [\n    {\n      \"description\": \"Toner nero\",\n      \"quantity\": 10,\n      \"unit_price\": 54.50\n    }\n  ],\n  \"net_total\": 545.00,\n  \"vat_amount\": 0.00,\n  \"total_amount\": 545.00\n}"
+    },
+    {
+      "id": "hard_19",
+      "tags": [
+        "inglese",
+        "iso",
+        "molte_righe",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        3,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 421,
+      "output_tokens": 276,
+      "seconds": 2.0502917000558227,
+      "raw": "{\n  \"invoice_number\": \"170/2026\",\n  \"issue_date\": \"2026-04-05\",\n  \"due_date\": \"2026-06-04\",\n  \"supplier_name\": \"Costa Stampa S.p.A.\",\n  \"supplier_vat\": \"IT16616053446\",\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Ergonomic chair\",\n      \"quantity\": 4,\n      \"unit_price\": 189.0\n    },\n    {\n      \"description\": \"HDMI cable 2 m\",\n      \"quantity\": 4,\n      \"unit_price\": 8.99\n    },\n    {\n      \"description\": \"24-inch monitor\",\n      \"quantity\": 8,\n      \"unit_price\": 159.0\n    }\n  ],\n  \"net_total\": 2063.96,\n  \"vat_amount\": 454.07,\n  \"total_amount\": 2518.03\n}"
+    },
+    {
+      "id": "hard_20",
+      "tags": [
+        "formale",
+        "text_it",
+        "senza_piva",
+        "molte_righe",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        3,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 423,
+      "output_tokens": 271,
+      "seconds": 1.1160038999514654,
+      "raw": "{\n  \"invoice_number\": \"INV-20260723-04\",\n  \"issue_date\": \"2026-05-21\",\n  \"due_date\": \"2026-07-20\",\n  \"supplier_name\": \"Conti Packaging S.r.l.\",\n  \"supplier_vat\": null,\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Tastiera wireless\",\n      \"quantity\": 1,\n      \"unit_price\": 34.90\n    },\n    {\n      \"description\": \"Nastro adesivo (confezione)\",\n      \"quantity\": 1,\n      \"unit_price\": 6.50\n    },\n    {\n      \"description\": \"Consulenza tecnica (ora)\",\n      \"quantity\": 7,\n      \"unit_price\": 65.00\n    }\n  ],\n  \"net_total\": 496.40,\n  \"vat_amount\": 109.21,\n  \"total_amount\": 605.61\n}"
+    },
+    {
+      "id": "hard_21",
+      "tags": [
+        "email",
+        "slash",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        2,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 454,
+      "output_tokens": 242,
+      "seconds": 1.160842499928549,
+      "raw": "{\n  \"invoice_number\": \"INV-20260621-01\",\n  \"issue_date\": \"2026-06-25\",\n  \"due_date\": \"2026-08-24\",\n  \"supplier_name\": \"Greco Informatica S.r.l.\",\n  \"supplier_vat\": \"IT01665941346\",\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Cavo HDMI 2 m\",\n      \"quantity\": 9,\n      \"unit_price\": 8.99\n    },\n    {\n      \"description\": \"Nastro adesivo (confezione)\",\n      \"quantity\": 2,\n      \"unit_price\": 6.50\n    }\n  ],\n  \"net_total\": 93.91,\n  \"vat_amount\": 9.39,\n  \"total_amount\": 103.30\n}"
+    },
+    {
+      "id": "hard_22",
+      "tags": [
+        "compatto",
+        "dots",
+        "senza_scadenza",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        1,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 323,
+      "output_tokens": 183,
+      "seconds": 1.926099400036037,
+      "raw": "{\n  \"invoice_number\": \"FT-0339\",\n  \"issue_date\": \"2026-02-06\",\n  \"due_date\": null,\n  \"supplier_name\": \"TecnoUfficio Srl\",\n  \"supplier_vat\": \"IT82991843738\",\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Sedia ergonomica\",\n      \"quantity\": 3,\n      \"unit_price\": 189.0\n    }\n  ],\n  \"net_total\": 567.0,\n  \"vat_amount\": 124.74,\n  \"total_amount\": 691.74\n}"
+    },
+    {
+      "id": "hard_23",
+      "tags": [
+        "inglese",
+        "text_en",
+        "molte_righe",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        3,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 416,
+      "output_tokens": 283,
+      "seconds": 1.1634021999780089,
+      "raw": "{\n  \"invoice_number\": \"INV-20260512-08\",\n  \"issue_date\": \"2026-06-24\",\n  \"due_date\": \"2026-07-09\",\n  \"supplier_name\": \"Lombardi Servizi S.n.c.\",\n  \"supplier_vat\": \"IT85371535429\",\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Packing tape (pack)\",\n      \"quantity\": 5,\n      \"unit_price\": 6.50\n    },\n    {\n      \"description\": \"Cardboard box 40x30\",\n      \"quantity\": 9,\n      \"unit_price\": 1.20\n    },\n    {\n      \"description\": \"Ergonomic chair\",\n      \"quantity\": 1,\n      \"unit_price\": 189.00\n    }\n  ],\n  \"net_total\": 232.30,\n  \"vat_amount\": 51.11,\n  \"total_amount\": 283.41\n}"
+    },
+    {
+      "id": "hard_24",
+      "tags": [
+        "formale",
+        "text_it",
+        "molte_righe",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        4,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 463,
+      "output_tokens": 319,
+      "seconds": 1.2476622000103816,
+      "raw": "{\n  \"invoice_number\": \"660/2026\",\n  \"issue_date\": \"2026-07-27\",\n  \"due_date\": \"2026-08-11\",\n  \"supplier_name\": \"Bianchi Forniture S.r.l.\",\n  \"supplier_vat\": \"IT11312704937\",\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Sedia ergonomica\",\n      \"quantity\": 7,\n      \"unit_price\": 189.0\n    },\n    {\n      \"description\": \"Cavo HDMI 2 m\",\n      \"quantity\": 9,\n      \"unit_price\": 8.99\n    },\n    {\n      \"description\": \"Consulenza tecnica (ora)\",\n      \"quantity\": 2,\n      \"unit_price\": 65.0\n    },\n    {\n      \"description\": \"Nastro adesivo (confezione)\",\n      \"quantity\": 2,\n      \"unit_price\": 6.5\n    }\n  ],\n  \"net_total\": 1546.91,\n  \"vat_amount\": 340.32,\n  \"total_amount\": 1887.23\n}"
+    },
+    {
+      "id": "hard_25",
+      "tags": [
+        "email",
+        "text_it",
+        "senza_piva",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        2,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 422,
+      "output_tokens": 224,
+      "seconds": 1.4772286999505013,
+      "raw": "{\n  \"invoice_number\": \"FT-0374\",\n  \"issue_date\": \"2026-05-07\",\n  \"due_date\": \"2026-07-06\",\n  \"supplier_name\": \"Barbieri Ricambi S.r.l.\",\n  \"supplier_vat\": null,\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Consulenza tecnica (ora)\",\n      \"quantity\": 1,\n      \"unit_price\": 65.0\n    },\n    {\n      \"description\": \"Monitor 24 pollici\",\n      \"quantity\": 6,\n      \"unit_price\": 159.0\n    }\n  ],\n  \"net_total\": 1019.0,\n  \"vat_amount\": 101.9,\n  \"total_amount\": 1120.9\n}"
+    },
+    {
+      "id": "hard_26",
+      "tags": [
+        "compatto",
+        "dots",
+        "molte_righe",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        3,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 389,
+      "output_tokens": 283,
+      "seconds": 1.57344710000325,
+      "raw": "{\n  \"invoice_number\": \"FT-0196\",\n  \"issue_date\": \"2026-08-26\",\n  \"due_date\": \"2026-09-25\",\n  \"supplier_name\": \"Marino Logistica S.r.l.\",\n  \"supplier_vat\": \"IT46179924053\",\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Sedia ergonomica\",\n      \"quantity\": 5,\n      \"unit_price\": 189.00\n    },\n    {\n      \"description\": \"Carta A4 (risma)\",\n      \"quantity\": 9,\n      \"unit_price\": 3.90\n    },\n    {\n      \"description\": \"Scatola di cartone 40x30\",\n      \"quantity\": 10,\n      \"unit_price\": 1.20\n    }\n  ],\n  \"net_total\": 992.10,\n  \"vat_amount\": 218.26,\n  \"total_amount\": 1210.36\n}"
+    },
+    {
+      "id": "hard_27",
+      "tags": [
+        "inglese",
+        "text_en",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        2,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 378,
+      "output_tokens": 225,
+      "seconds": 1.2992886999854818,
+      "raw": "{\n  \"invoice_number\": \"27/E\",\n  \"issue_date\": \"2026-07-14\",\n  \"due_date\": \"2026-09-12\",\n  \"supplier_name\": \"Eliografica Nord S.p.A.\",\n  \"supplier_vat\": \"IT60175537152\",\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"A4 paper (ream)\",\n      \"quantity\": 4,\n      \"unit_price\": 3.9\n    },\n    {\n      \"description\": \"Technical consulting (hour)\",\n      \"quantity\": 1,\n      \"unit_price\": 65.0\n    }\n  ],\n  \"net_total\": 80.6,\n  \"vat_amount\": 17.73,\n  \"total_amount\": 98.33\n}"
+    },
+    {
+      "id": "hard_28",
+      "tags": [
+        "formale",
+        "slash",
+        "senza_piva",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        2,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 408,
+      "output_tokens": 230,
+      "seconds": 1.6027916999300942,
+      "raw": "{\n  \"invoice_number\": \"FT-0383\",\n  \"issue_date\": \"2026-03-13\",\n  \"due_date\": \"2026-03-28\",\n  \"supplier_name\": \"Fontana Edilizia S.r.l.\",\n  \"supplier_vat\": null,\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Scatola di cartone 40x30\",\n      \"quantity\": 1,\n      \"unit_price\": 1.20\n    },\n    {\n      \"description\": \"Nastro adesivo (confezione)\",\n      \"quantity\": 7,\n      \"unit_price\": 6.50\n    }\n  ],\n  \"net_total\": 46.70,\n  \"vat_amount\": 10.27,\n  \"total_amount\": 56.97\n}"
+    },
+    {
+      "id": "hard_29",
+      "tags": [
+        "email",
+        "slash",
+        "valuta_estera",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        2,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 448,
+      "output_tokens": 236,
+      "seconds": 1.2798767000203952,
+      "raw": "{\n  \"invoice_number\": \"320/2026\",\n  \"issue_date\": \"2026-03-10\",\n  \"due_date\": \"2026-03-25\",\n  \"supplier_name\": \"Fontana Edilizia S.r.l.\",\n  \"supplier_vat\": \"IT40997837151\",\n  \"currency\": \"USD\",\n  \"line_items\": [\n    {\n      \"description\": \"Sedia ergonomica\",\n      \"quantity\": 3,\n      \"unit_price\": 189.0\n    },\n    {\n      \"description\": \"Cavo HDMI 2 m\",\n      \"quantity\": 2,\n      \"unit_price\": 8.99\n    }\n  ],\n  \"net_total\": 584.98,\n  \"vat_amount\": 0.0,\n  \"total_amount\": 584.98\n}"
+    },
+    {
+      "id": "hard_30",
+      "tags": [
+        "compatto",
+        "dots",
+        "senza_scadenza",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        2,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 357,
+      "output_tokens": 230,
+      "seconds": 1.2922280000057071,
+      "raw": "{\n  \"invoice_number\": \"INV-20260128-05\",\n  \"issue_date\": \"2026-09-16\",\n  \"due_date\": null,\n  \"supplier_name\": \"Costa Stampa S.p.A.\",\n  \"supplier_vat\": \"IT09141806304\",\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Nastro adesivo (confezione)\",\n      \"quantity\": 8,\n      \"unit_price\": 6.5\n    },\n    {\n      \"description\": \"Sedia ergonomica\",\n      \"quantity\": 1,\n      \"unit_price\": 189.0\n    }\n  ],\n  \"net_total\": 241.0,\n  \"vat_amount\": 53.02,\n  \"total_amount\": 294.02\n}"
+    },
+    {
+      "id": "hard_31",
+      "tags": [
+        "inglese",
+        "text_en",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        2,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 385,
+      "output_tokens": 238,
+      "seconds": 3.399756700033322,
+      "raw": "{\n  \"invoice_number\": \"565/2026\",\n  \"issue_date\": \"2026-06-16\",\n  \"due_date\": \"2026-07-16\",\n  \"supplier_name\": \"Lombardi Servizi S.n.c.\",\n  \"supplier_vat\": \"IT75183265523\",\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"24-inch monitor\",\n      \"quantity\": 1,\n      \"unit_price\": 159.00\n    },\n    {\n      \"description\": \"A4 paper (ream)\",\n      \"quantity\": 3,\n      \"unit_price\": 3.90\n    }\n  ],\n  \"net_total\": 170.70,\n  \"vat_amount\": 37.55,\n  \"total_amount\": 208.25\n}"
+    },
+    {
+      "id": "hard_32",
+      "tags": [
+        "formale",
+        "dots",
+        "valuta_estera",
+        "molte_righe",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        4,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 467,
+      "output_tokens": 321,
+      "seconds": 4.573266299907118,
+      "raw": "{\n  \"invoice_number\": \"745/2026\",\n  \"issue_date\": \"2026-01-06\",\n  \"due_date\": \"2026-01-21\",\n  \"supplier_name\": \"Barbieri Ricambi S.r.l.\",\n  \"supplier_vat\": \"IT70183165868\",\n  \"currency\": \"CHF\",\n  \"line_items\": [\n    {\n      \"description\": \"Monitor 24 pollici\",\n      \"quantity\": 10,\n      \"unit_price\": 159.00\n    },\n    {\n      \"description\": \"Licenza software annuale\",\n      \"quantity\": 7,\n      \"unit_price\": 120.00\n    },\n    {\n      \"description\": \"Sedia ergonomica\",\n      \"quantity\": 9,\n      \"unit_price\": 189.00\n    },\n    {\n      \"description\": \"Consulenza tecnica (ora)\",\n      \"quantity\": 9,\n      \"unit_price\": 65.00\n    }\n  ],\n  \"net_total\": 4716.00,\n  \"vat_amount\": 0.00,\n  \"total_amount\": 4716.00\n}"
+    },
+    {
+      "id": "hard_33",
+      "tags": [
+        "email",
+        "text_it",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        2,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 440,
+      "output_tokens": 234,
+      "seconds": 6.031118000042625,
+      "raw": "{\n  \"invoice_number\": \"531/2026\",\n  \"issue_date\": \"2026-05-17\",\n  \"due_date\": \"2026-06-01\",\n  \"supplier_name\": \"Colombo & Figli S.n.c.\",\n  \"supplier_vat\": \"IT77960095235\",\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Nastro adesivo (confezione)\",\n      \"quantity\": 3,\n      \"unit_price\": 6.5\n    },\n    {\n      \"description\": \"Toner nero\",\n      \"quantity\": 3,\n      \"unit_price\": 54.5\n    }\n  ],\n  \"net_total\": 183.0,\n  \"vat_amount\": 40.26,\n  \"total_amount\": 223.26\n}"
+    },
+    {
+      "id": "hard_34",
+      "tags": [
+        "compatto",
+        "slash",
+        "senza_piva",
+        "molte_righe",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        3,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 374,
+      "output_tokens": 266,
+      "seconds": 4.911490299971774,
+      "raw": "{\n  \"invoice_number\": \"FT-0496\",\n  \"issue_date\": \"2026-02-28\",\n  \"due_date\": \"2026-03-30\",\n  \"supplier_name\": \"Greco Informatica S.r.l.\",\n  \"supplier_vat\": null,\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Nastro adesivo (confezione)\",\n      \"quantity\": 7,\n      \"unit_price\": 6.50\n    },\n    {\n      \"description\": \"Toner nero\",\n      \"quantity\": 6,\n      \"unit_price\": 54.50\n    },\n    {\n      \"description\": \"Licenza software annuale\",\n      \"quantity\": 9,\n      \"unit_price\": 120.00\n    }\n  ],\n  \"net_total\": 1452.50,\n  \"vat_amount\": 145.25,\n  \"total_amount\": 1597.75\n}"
+    },
+    {
+      "id": "hard_35",
+      "tags": [
+        "inglese",
+        "text_en",
+        "senza_piva",
+        "molte_righe",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        3,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 389,
+      "output_tokens": 254,
+      "seconds": 5.8725210999837145,
+      "raw": "{\n  \"invoice_number\": \"FT-0404\",\n  \"issue_date\": \"2026-04-01\",\n  \"due_date\": \"2026-05-01\",\n  \"supplier_name\": \"Marino Logistica S.r.l.\",\n  \"supplier_vat\": null,\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Wireless keyboard\",\n      \"quantity\": 9,\n      \"unit_price\": 34.9\n    },\n    {\n      \"description\": \"Black toner\",\n      \"quantity\": 6,\n      \"unit_price\": 54.5\n    },\n    {\n      \"description\": \"Annual software licence\",\n      \"quantity\": 9,\n      \"unit_price\": 120.0\n    }\n  ],\n  \"net_total\": 1721.1,\n  \"vat_amount\": 378.64,\n  \"total_amount\": 2099.74\n}"
+    },
+    {
+      "id": "hard_36",
+      "tags": [
+        "formale",
+        "slash",
+        "senza_piva",
+        "molte_righe",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        3,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 431,
+      "output_tokens": 266,
+      "seconds": 5.82489990000613,
+      "raw": "{\n  \"invoice_number\": \"53/E\",\n  \"issue_date\": \"2026-01-20\",\n  \"due_date\": \"2026-02-19\",\n  \"supplier_name\": \"Lombardi Servizi S.n.c.\",\n  \"supplier_vat\": null,\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Toner nero\",\n      \"quantity\": 10,\n      \"unit_price\": 54.50\n    },\n    {\n      \"description\": \"Nastro adesivo (confezione)\",\n      \"quantity\": 4,\n      \"unit_price\": 6.50\n    },\n    {\n      \"description\": \"Licenza software annuale\",\n      \"quantity\": 5,\n      \"unit_price\": 120.00\n    }\n  ],\n  \"net_total\": 1171.00,\n  \"vat_amount\": 257.62,\n  \"total_amount\": 1428.62\n}"
+    },
+    {
+      "id": "hard_37",
+      "tags": [
+        "email",
+        "slash",
+        "senza_piva",
+        "senza_scadenza",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        2,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 415,
+      "output_tokens": 213,
+      "seconds": 5.541754700010642,
+      "raw": "{\n  \"invoice_number\": \"FT-0432\",\n  \"issue_date\": \"2026-01-31\",\n  \"due_date\": null,\n  \"supplier_name\": \"Lombardi Servizi S.n.c.\",\n  \"supplier_vat\": null,\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Toner nero\",\n      \"quantity\": 8,\n      \"unit_price\": 54.5\n    },\n    {\n      \"description\": \"Monitor 24 pollici\",\n      \"quantity\": 2,\n      \"unit_price\": 159.0\n    }\n  ],\n  \"net_total\": 754.0,\n  \"vat_amount\": 165.88,\n  \"total_amount\": 919.88\n}"
+    },
+    {
+      "id": "hard_38",
+      "tags": [
+        "compatto",
+        "iso",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        1,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 330,
+      "output_tokens": 195,
+      "seconds": 4.0239326999289915,
+      "raw": "{\n  \"invoice_number\": \"168/2026\",\n  \"issue_date\": \"2026-09-13\",\n  \"due_date\": \"2026-10-13\",\n  \"supplier_name\": \"Conti Packaging S.r.l.\",\n  \"supplier_vat\": \"IT35009862410\",\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Cavo HDMI 2 m\",\n      \"quantity\": 4,\n      \"unit_price\": 8.99\n    }\n  ],\n  \"net_total\": 35.96,\n  \"vat_amount\": 7.91,\n  \"total_amount\": 43.87\n}"
+    },
+    {
+      "id": "hard_39",
+      "tags": [
+        "inglese",
+        "iso",
+        "molte_righe",
+        "rumore"
+      ],
+      "ok": true,
+      "error_kind": null,
+      "error_detail": null,
+      "scalars": {
+        "invoice_number": true,
+        "issue_date": true,
+        "due_date": true,
+        "supplier_name": true,
+        "supplier_vat": true,
+        "currency": true,
+        "net_total": true,
+        "vat_amount": true,
+        "total_amount": true
+      },
+      "items": [
+        3,
+        0,
+        0
+      ],
+      "wrong": {},
+      "input_tokens": 417,
+      "output_tokens": 273,
+      "seconds": 5.462236599996686,
+      "raw": "{\n  \"invoice_number\": \"INV-20260521-02\",\n  \"issue_date\": \"2026-05-04\",\n  \"due_date\": \"2026-06-03\",\n  \"supplier_name\": \"Fontana Edilizia S.r.l.\",\n  \"supplier_vat\": \"IT87389189916\",\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"description\": \"Black toner\",\n      \"quantity\": 4,\n      \"unit_price\": 54.5\n    },\n    {\n      \"description\": \"Wireless keyboard\",\n      \"quantity\": 9,\n      \"unit_price\": 34.9\n    },\n    {\n      \"description\": \"HDMI cable 2 m\",\n      \"quantity\": 2,\n      \"unit_price\": 8.99\n    }\n  ],\n  \"net_total\": 550.08,\n  \"vat_amount\": 55.01,\n  \"total_amount\": 605.09\n}"
+    }
+  ]
+}
