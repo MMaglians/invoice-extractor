@@ -1,6 +1,12 @@
 # invoice-extractor
 
+![tests](https://github.com/MMaglians/invoice-extractor/actions/workflows/tests.yml/badge.svg)
+
 Extract structured data from free-text invoices into validated JSON, using the Gemini API and Pydantic, with a reproducible evaluation.
+
+## Problem
+
+Invoices often arrive as free text (a formal layout, an e-mail, a single line) and someone retypes the numbers into another system. A language model can read them, but a wrong total or an invented field is a real risk in accounting. This project shows what extraction looks like when code checks the output (schema, sums, currency) and when the error rate is measured on documents with a known answer.
 
 ## What it does
 
@@ -22,7 +28,15 @@ Exit code: `0` on success, `1` if the extraction failed.
 
 ## How it works
 
-text -> prompt + JSON schema -> Gemini -> JSON string -> Pydantic validation -> `Invoice` or a classified error
+```mermaid
+flowchart LR
+    T[Invoice text] --> P[Prompt v1 or v2<br/>+ JSON schema]
+    P --> G[Gemini<br/>temperature 0]
+    G -->|JSON string| V{Pydantic validation<br/>+ sums and currency checks}
+    V -->|valid| I[Invoice]
+    V -->|invalid| E1[Error: validation]
+    G -.->|network, quota<br/>retry with backoff| E2[Error: api<br/>excluded from the evaluation]
+```
 
 - **Prompts as data** (`extractor.py`): `v1` zero-shot, `v2` with explicit rules and two worked examples.
 - **Three levels of correctness**: valid JSON, valid schema, and semantic checks (line items sum to the net total, net + VAT equals the total, ISO currency code).
@@ -57,6 +71,19 @@ uv run python make_hard_testset.py
 uv run python eval_extractor.py --testset data/testset_hard.jsonl --rpm 10
 uv run python eval_extractor.py --testset data/testset_hard.jsonl --rpm 10 --no-descriptions
 ```
+
+Raw results of the four runs are in `results/`. The paired comparisons are recomputed, with exact tests, in `notebooks/eval_report.ipynb` of [ai-lab](https://github.com/MMaglians/ai-lab) (p = 1.000 with descriptions, p = 0.500 without).
+
+## Costs
+
+Estimated pay-as-you-go cost per invoice, from the mean tokens of the hard test set, at 0.30 / 2.50 USD per million input / output tokens (the price I use in all my projects; check the current [Gemini API pricing page](https://ai.google.dev/gemini-api/docs/pricing)):
+
+| Prompt | Tokens in / out | Cost per invoice | Per 1,000 invoices |
+|---|---|---|---|
+| v1 | 411 / 254 | 0.00076 $ | 0.76 $ |
+| v2 | 1089 / 252 | 0.00096 $ | 0.96 $ |
+
+v2 uses about 2.6 times the input tokens but costs about 26% more per invoice, because output tokens weigh more.
 
 ## Limitations
 
