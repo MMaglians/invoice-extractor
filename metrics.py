@@ -1,5 +1,6 @@
 """Metriche di valutazione dell'estrazione: funzioni pure, testabili senza rete."""
 import math
+from collections import Counter
 
 SCALAR_FIELDS = [
     "invoice_number", "issue_date", "due_date", "supplier_name",
@@ -44,11 +45,11 @@ def item_key(item: dict) -> tuple:
 
 
 def item_counts(expected_items: list[dict], got_items: list[dict] | None) -> tuple[int, int, int]:
-    """(veri positivi, falsi positivi, falsi negativi) sulle righe, come insiemi."""
-    exp = {item_key(i) for i in expected_items}
-    got = {item_key(i) for i in (got_items or [])}
-    return len(exp & got), len(got - exp), len(exp - got)
-
+    """(veri positivi, falsi positivi, falsi negativi) sulle righe, come multinsiemi:
+    due righe identiche contano due volte."""
+    exp = Counter(item_key(i) for i in expected_items)
+    got = Counter(item_key(i) for i in (got_items or []))
+    return sum((exp & got).values()), sum((got - exp).values()), sum((exp - got).values())
 
 def precision_recall_f1(tp: int, fp: int, fn: int) -> tuple[float, float, float]:
     if tp + fp + fn == 0:

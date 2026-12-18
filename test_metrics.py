@@ -31,6 +31,11 @@ def test_item_counts_and_f1():
     assert item_counts(exp, got) == (1, 1, 1)
     assert precision_recall_f1(1, 1, 1) == (0.5, 0.5, 0.5)
     assert item_counts(exp, None) == (0, 0, 2)
+    
+def test_item_counts_duplicate_rows():
+    row = {"description": "A", "quantity": 1, "unit_price": 1.0}
+    assert item_counts([row, row], [row]) == (1, 0, 1)
+    assert item_counts([row], [row, row]) == (1, 1, 0)
 
 
 def test_standard_error():
