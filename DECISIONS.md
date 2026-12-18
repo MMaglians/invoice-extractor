@@ -1,5 +1,7 @@
 # Decisions
 
+*Written on 2026-12-17, about two months after the code (October 2026): the decisions are reconstructed from the code, the README and the evaluation results, not recorded at the time.*
+
 **Prompts as data, versioned.** `v1` and `v2` live side by side in `extractor.py` and the evaluation runs both on the same cases, so a change of prompt is a measured comparison.
 
 **Three levels of correctness.** Valid JSON is not enough: the schema is checked, then the sums (line items add up to the net total, net plus VAT equals the total) and the currency code. A well-formed answer with wrong arithmetic is reported as an error.
